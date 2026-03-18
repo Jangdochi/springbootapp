@@ -1,7 +1,7 @@
 package com.employee.api.controller;
 
 import com.employee.api.dto.EmployeeDto;
-import com.employee.api.service.EmployeeService;
+import com.employee.api.service.EmployeeServiceImpl;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -15,7 +15,7 @@ import java.util.List;
 @RequestMapping("/api/employees")
 public class EmployeeController {
 
-    private final EmployeeService employeeService;
+    private final EmployeeServiceImpl employeeService;
 
     // Build Add Employee REST API
     @PostMapping
@@ -57,5 +57,10 @@ public class EmployeeController {
     public ResponseEntity<String> deleteEmployee(@PathVariable("id") Long employeeId){
         employeeService.deleteEmployee(employeeId);
         return ResponseEntity.ok("Employee deleted successfully!.");
+    }
+    @GetMapping("/email/{email}")
+    public ResponseEntity<EmployeeDto> getEmployeeByEmail(@PathVariable String email){
+        EmployeeDto employeeDto = employeeService.getEmployeeByEmail(email);
+        return ResponseEntity.ok(employeeDto);
     }
 }

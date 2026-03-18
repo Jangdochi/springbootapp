@@ -4,7 +4,7 @@ import com.employee.api.dto.EmployeeDto;
 
 import java.util.List;
 
-public interface EmployeeService {
+public interface EmployeeServiceImpl {
     EmployeeDto createEmployee(EmployeeDto employeeDto);
 
     EmployeeDto getEmployeeById(Long employeeId);

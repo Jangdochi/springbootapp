@@ -66,6 +66,7 @@ public class DefaultExceptionAdvice {
 
         return new ResponseEntity<ErrorObject>(errorObject, HttpStatusCode.valueOf(500));
     }
+
     //입력항목 검증할때 발생하는 오류를 출력하는 메서드
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ValidationErrorResponse> handleValidationExceptions(
@@ -102,4 +103,5 @@ public class DefaultExceptionAdvice {
         private LocalDateTime timestamp;
         private Map<String, String> errors;
     }
-}
+
+}//class

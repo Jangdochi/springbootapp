@@ -4,7 +4,7 @@ import com.employee.api.dto.DepartmentDto;
 
 import java.util.List;
 
-public interface DepartmentService {
+public interface DepartmentServiceImpl {
     DepartmentDto createDepartment(DepartmentDto departmentDto);
 
     DepartmentDto getDepartmentById(Long departmentId);

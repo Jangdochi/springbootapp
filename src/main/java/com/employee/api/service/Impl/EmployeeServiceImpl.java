@@ -3,13 +3,10 @@ package com.employee.api.service.Impl;
 import com.employee.api.dto.EmployeeDto;
 import com.employee.api.entity.Department;
 import com.employee.api.entity.Employee;
-import com.employee.api.exception.ResourceNotFoundException;
 import com.employee.api.mapper.EmployeeMapper;
 import com.employee.api.repository.DepartmentRepository;
 import com.employee.api.repository.EmployeeRepository;
-import com.employee.api.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,7 +17,7 @@ import static com.employee.api.service.common.CommonService.getResourceNotFoundE
 @Service
 @Transactional
 @RequiredArgsConstructor
-public class EmployeeServiceImpl implements EmployeeService {
+public class EmployeeServiceImpl implements com.employee.api.service.EmployeeServiceImpl {
     private final EmployeeRepository employeeRepository;
     private final DepartmentRepository departmentRepository;
 
@@ -60,8 +57,8 @@ public class EmployeeServiceImpl implements EmployeeService {
     public List<EmployeeDto> getAllEmployees() {
         List<Employee> employees = employeeRepository.findAll();
         return employees.stream()
-                //.map(EmployeeMapper::mapToEmployeeDto)  //Employee 정보만 변환
-                .map(EmployeeMapper::mapToEmployeeDepartmentDto)//Employee 와 Department 둘다 변환
+                .map(EmployeeMapper::mapToEmployeeDto)  //Employee 정보만 변환
+                //.map(EmployeeMapper::mapToEmployeeDepartmentDto)//Employee 와 Department 둘다 변환
                 .toList();
         //.map((employee) -> EmployeeMapper.mapToEmployeeDto(employee))
         //.collect(Collectors.toList());

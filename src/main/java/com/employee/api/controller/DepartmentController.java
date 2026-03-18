@@ -1,7 +1,7 @@
 package com.employee.api.controller;
 
 import com.employee.api.dto.DepartmentDto;
-import com.employee.api.service.DepartmentService;
+import com.employee.api.service.DepartmentServiceImpl;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -15,7 +15,7 @@ import java.util.List;
 @RequestMapping("/api/departments")
 public class DepartmentController {
 
-    private final DepartmentService departmentService;
+    private final DepartmentServiceImpl departmentService;
 
     // Build Create or Add Department REST API
     @PostMapping

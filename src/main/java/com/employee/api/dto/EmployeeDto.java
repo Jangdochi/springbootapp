@@ -2,6 +2,7 @@ package com.employee.api.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -24,7 +25,7 @@ public class EmployeeDto {
     @NotBlank(message = "직원 email은 필수 입력 항목입니다.")
     @Email
     private String email;
-    @NotBlank(message = "직원의 departmentId는 필수 입력항목입니다.")
+    @NotNull(message = "직원의 departmentId는 필수 입력항목입니다.")
     @Positive(message = "올바른 부서코드가 아닙니다.")
     private Long departmentId;
 
